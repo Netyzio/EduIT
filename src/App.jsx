@@ -1,32 +1,26 @@
-import { Routes, Route, Link } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
 import { useAuth } from './lib/AuthContext'
+import Header from './components/Header'
+import Home from './pages/Home'
+import PostDetail from './pages/PostDetail'
+import CreatePost from './pages/CreatePost'
 import Auth from './pages/Auth'
-
-function Home() {
-    const { user, signOut } = useAuth()
-    return (
-        <div style={{ padding: 20, fontFamily: 'sans-serif' }}>
-            <h1>EduIT</h1>
-            {user ? (
-                <>
-                    <p>Logged in as {user.email}</p>
-                    <button onClick={signOut}>Log out</button>
-                </>
-            ) : (
-                <Link to="/auth">Log in / Sign up</Link>
-            )}
-        </div>
-    )
-}
 
 export default function App() {
     const { loading } = useAuth()
-    if (loading) return <p>Loading...</p>
+    if (loading) return <div className="loading-spinner">Loading...</div>
 
     return (
-        <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/auth" element={<Auth />} />
-        </Routes>
+        <div className="layout">
+            <Header />
+            <main className="main-content">
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/post/:id" element={<PostDetail />} />
+                    <Route path="/create" element={<CreatePost />} />
+                    <Route path="/auth" element={<Auth />} />
+                </Routes>
+            </main>
+        </div>
     )
 }

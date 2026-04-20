@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom'
 export default function Auth() {
     const { signIn, signUp } = useAuth()
     const navigate = useNavigate()
-    const [mode, setMode] = useState('login') // 'login' or 'signup'
+    const [mode, setMode] = useState('login')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [username, setUsername] = useState('')
@@ -27,45 +27,42 @@ export default function Auth() {
     }
 
     return (
-        <div style={{ maxWidth: 400, margin: '40px auto', padding: 20, fontFamily: 'sans-serif' }}>
-            <h2>{mode === 'login' ? 'Log in' : 'Sign up'}</h2>
+        <div className="auth-container">
+            <h2>{mode === 'login' ? 'Welcome back' : 'Create account'}</h2>
             <form onSubmit={handleSubmit}>
                 {mode === 'signup' && (
                     <input
-                        placeholder="username"
+                        placeholder="Username"
                         value={username}
                         onChange={e => setUsername(e.target.value)}
                         required
-                        style={{ display: 'block', width: '100%', marginBottom: 8, padding: 8 }}
                     />
                 )}
                 <input
                     type="email"
-                    placeholder="email"
+                    placeholder="Email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     required
-                    style={{ display: 'block', width: '100%', marginBottom: 8, padding: 8 }}
                 />
                 <input
                     type="password"
-                    placeholder="password"
+                    placeholder="Password"
                     value={password}
                     onChange={e => setPassword(e.target.value)}
                     required
                     minLength={6}
-                    style={{ display: 'block', width: '100%', marginBottom: 8, padding: 8 }}
                 />
-                <button type="submit" disabled={loading} style={{ padding: '8px 16px' }}>
+                <button type="submit" className="btn btn-primary" disabled={loading}>
                     {loading ? '...' : (mode === 'login' ? 'Log in' : 'Sign up')}
                 </button>
             </form>
-            {error && <p style={{ color: 'red' }}>{error}</p>}
-            <p style={{ marginTop: 16 }}>
-                <button onClick={() => setMode(mode === 'login' ? 'signup' : 'login')} style={{ background: 'none', border: 'none', color: 'blue', cursor: 'pointer' }}>
+            {error && <p className="auth-error">{error}</p>}
+            <div className="auth-switch">
+                <button onClick={() => setMode(mode === 'login' ? 'signup' : 'login')}>
                     {mode === 'login' ? 'Need an account? Sign up' : 'Have an account? Log in'}
                 </button>
-            </p>
+            </div>
         </div>
     )
 }
