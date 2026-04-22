@@ -12,7 +12,6 @@ export default function VoteButtons({ post }) {
 
         const newVote = userVote === direction ? 0 : direction
 
-        // Optimistic update
         setVotes(votes - userVote + newVote)
         setUserVote(newVote)
 
@@ -42,7 +41,9 @@ export default function VoteButtons({ post }) {
             >
                 ▲
             </button>
-            <span className="vote-count">{votes}</span>
+            <span className={`vote-count ${userVote === 1 ? 'up' : userVote === -1 ? 'down' : ''}`}>
+                {votes}
+            </span>
             <button
                 className={`vote-btn ${userVote === -1 ? 'active-down' : ''}`}
                 onClick={() => handleVote(-1)}

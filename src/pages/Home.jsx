@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/AuthContext'
 import PostCard from '../components/PostCard'
 
-const CATEGORIES = ['All', 'General', 'Questions', 'Resources', 'Projects', 'Off-topic']
-
-export default function Home() {
+export default function Home({ activeCategory }) {
     const { user } = useAuth()
     const [posts, setPosts] = useState([])
     const [loading, setLoading] = useState(true)
-    const [category, setCategory] = useState('All')
     const [sort, setSort] = useState('new')
+
+    const category = activeCategory || 'All'
 
     useEffect(() => {
         fetchPosts()
@@ -38,7 +38,6 @@ export default function Home() {
         const { data, error } = await query.limit(50)
 
         if (!error && data) {
-            // Fetch user votes if logged in
             if (user) {
                 const postIds = data.map(p => p.id)
                 const { data: votes } = await supabase
@@ -58,52 +57,73 @@ export default function Home() {
         setLoading(false)
     }
 
+    const username = user?.user_metadata?.username || user?.email?.split('@')[0]
+
     return (
         <div>
-            <div className="categories-bar">
-                {CATEGORIES.map(cat => (
-                    <button
-                        key={cat}
-                        className={`category-chip ${category === cat ? 'active' : ''}`}
-                        onClick={() => setCategory(cat)}
-                    >
-                        {cat}
-                    </button>
-                ))}
-            </div>
-
-            <div className="sort-bar">
-                <div className="sort-options">
-                    <button
-                        className={`btn ${sort === 'new' ? 'btn-primary' : 'btn-ghost'}`}
-                        onClick={() => setSort('new')}
-                    >
-                        New
-                    </button>
-                    <button
-                        className={`btn ${sort === 'top' ? 'btn-primary' : 'btn-ghost'}`}
-                        onClick={() => setSort('top')}
-                    >
-                        Top
-                    </button>
-                    <button
-                        className={`btn ${sort === 'comments' ? 'btn-primary' : 'btn-ghost'}`}
-                        onClick={() => setSort('comments')}
-                    >
-                        Most discussed
-                    </button>
+            {/* Hero banner */}
+            <div className="hero-banner">
+                <div className="hero-content">
+                    <div className="hero-label">
+                        {user ? `Welcome back, ${username}` : 'School Discussion Platform'}
+                    </div>
+                    <h1 className="hero-title">
+                        {user
+                            ? `What's happening in your community?`
+                            : 'Ask, share, and learn together'}
+                    </h1>
+                    <div className="hero-sub">
+                        {user
+                            ? 'Browse the latest posts or start a new discussion.'
+                            : 'Join EduIT to participate in discussions.'}
+                    </div>
+                </div>
+                <div className="hero-action">
+                    {user ? (
+                        <Link to="/create" className="btn btn-primary">
+                            ✏️ New Post
+                        </Link>
+                    ) : (
+                        <Link to="/auth" className="btn btn-primary">
+                            Join now →
+                        </Link>
+                    )}
                 </div>
             </div>
 
+            {/* Sort tabs */}
+            <div className="sort-tabs">
+                <button
+                    className={`sort-tab ${sort === 'new' ? 'active' : ''}`}
+                    onClick={() => setSort('new')}
+                >
+                    ✨ New
+                </button>
+                <button
+                    className={`sort-tab ${sort === 'top' ? 'active' : ''}`}
+                    onClick={() => setSort('top')}
+                >
+                    📈 Top
+                </button>
+                <button
+                    className={`sort-tab ${sort === 'comments' ? 'active' : ''}`}
+                    onClick={() => setSort('comments')}
+                >
+                    🔥 Most discussed
+                </button>
+            </div>
+
             {loading ? (
-                <div className="loading-spinner">Loading posts...</div>
+                <div className="loading-spinner">Loading posts…</div>
             ) : posts.length === 0 ? (
                 <div className="empty-state">
                     <h3>No posts yet</h3>
                     <p>Be the first to start a discussion!</p>
                 </div>
             ) : (
-                posts.map(post => <PostCard key={post.id} post={post} />)
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    {posts.map(post => <PostCard key={post.id} post={post} />)}
+                </div>
             )}
         </div>
     )

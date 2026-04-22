@@ -27,41 +27,67 @@ export default function Auth() {
     }
 
     return (
-        <div className="auth-container">
-            <h2>{mode === 'login' ? 'Welcome back' : 'Create account'}</h2>
-            <form onSubmit={handleSubmit}>
-                {mode === 'signup' && (
-                    <input
-                        placeholder="Username"
-                        value={username}
-                        onChange={e => setUsername(e.target.value)}
-                        required
-                    />
-                )}
-                <input
-                    type="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    required
-                />
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={e => setPassword(e.target.value)}
-                    required
-                    minLength={6}
-                />
-                <button type="submit" className="btn btn-primary" disabled={loading}>
-                    {loading ? '...' : (mode === 'login' ? 'Log in' : 'Sign up')}
-                </button>
-            </form>
-            {error && <p className="auth-error">{error}</p>}
-            <div className="auth-switch">
-                <button onClick={() => setMode(mode === 'login' ? 'signup' : 'login')}>
-                    {mode === 'login' ? 'Need an account? Sign up' : 'Have an account? Log in'}
-                </button>
+        <div className="auth-wrapper">
+            <div className="auth-container">
+                <div className="auth-header">
+                    <div className="auth-logo">
+                        <div className="auth-logo-icon">E</div>
+                        <span className="auth-logo-text">
+                            eduit<span className="auth-logo-dot">.</span>
+                        </span>
+                    </div>
+                    <div className="auth-title">
+                        {mode === 'login' ? 'Welcome back' : 'Join EduIT'}
+                    </div>
+                    <div className="auth-subtitle">
+                        {mode === 'login'
+                            ? 'Sign in to your account to continue'
+                            : 'Create your account and join the discussion'}
+                    </div>
+                </div>
+
+                <div className="auth-body">
+                    <form onSubmit={handleSubmit}>
+                        {mode === 'signup' && (
+                            <input
+                                className="auth-input"
+                                placeholder="Username"
+                                value={username}
+                                onChange={e => setUsername(e.target.value)}
+                                required
+                            />
+                        )}
+                        <input
+                            className="auth-input"
+                            type="email"
+                            placeholder="Email address"
+                            value={email}
+                            onChange={e => setEmail(e.target.value)}
+                            required
+                        />
+                        <input
+                            className="auth-input"
+                            type="password"
+                            placeholder="Password"
+                            value={password}
+                            onChange={e => setPassword(e.target.value)}
+                            required
+                            minLength={6}
+                        />
+                        <button type="submit" className="btn auth-submit" disabled={loading}>
+                            {loading ? '…' : (mode === 'login' ? 'Sign in' : 'Create account')}
+                        </button>
+                    </form>
+
+                    {error && <p className="auth-error">{error}</p>}
+
+                    <div className="auth-switch">
+                        {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}
+                        <button onClick={() => setMode(mode === 'login' ? 'signup' : 'login')}>
+                            {mode === 'login' ? 'Sign up' : 'Sign in'}
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     )
