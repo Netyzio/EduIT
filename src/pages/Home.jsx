@@ -14,7 +14,7 @@ export default function Home({ activeCategory }) {
 
     useEffect(() => {
         fetchPosts()
-    }, [category, sort, user])
+    }, [category, sort, user?.id])
 
     async function fetchPosts() {
         setLoading(true)

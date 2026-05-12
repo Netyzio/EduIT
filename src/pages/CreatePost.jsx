@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Navigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/AuthContext'
 
@@ -15,8 +15,7 @@ export default function CreatePost() {
     const [error, setError] = useState(null)
 
     if (!user) {
-        navigate('/auth')
-        return null
+        return <Navigate to="/auth" replace />
     }
 
     async function handleSubmit(e) {
